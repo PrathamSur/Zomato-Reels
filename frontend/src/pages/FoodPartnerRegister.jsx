@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
+
 
 const FoodPartnerRegister = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    businessName: '',
+    buisnessName: '',
     contactName: '',
     phone: '',
     email: '',
     password: '',
-    confirmPassword: '',
     address: ''
   });
 
@@ -19,10 +23,29 @@ const FoodPartnerRegister = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Food Partner Register:', formData);
-    // Add registration logic here
+    // Basic validation
+    const { buisnessName, contactName, phone, email, password, address } = formData;
+    if (!buisnessName || !contactName || !phone || !email || !password || !address) {
+      alert('Please fill in all fields.');
+      return;
+    }
+  
+    // Submit form data to backend
+    const response=await axios.post("http://localhost:3000/api/auth/foodpartner/register",{
+      buisnessName,
+      contactName,
+      phone,  
+      email,
+      password,
+      address
+    },
+    {withCredentials:true});
+    console.log(response.data);
+
+    navigate('/create_food');
+
   };
 
   return (
@@ -39,18 +62,18 @@ const FoodPartnerRegister = () => {
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <div>
-              <label htmlFor="businessName" className="block text-sm font-medium text-gray-300 mb-1">
-                BUSINESS NAME
+              <label htmlFor="buisnessName" className="block text-sm font-medium text-gray-300 mb-1">
+                BUISNESS NAME
               </label>
               <input
-                id="businessName"
-                name="businessName"
+                id="buisnessName"
+                name="buisnessName"
                 type="text"
                 autoComplete="organization"
                 required
                 className="appearance-none relative block w-full px-3 py-2 border border-gray-600 placeholder-gray-400 text-white bg-gray-800 rounded-md focus:outline-none focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
-                placeholder="Enter your business name"
-                value={formData.businessName}
+                placeholder="Enter your buisness name"
+                value={formData.buisnessName}
                 onChange={handleChange}
               />
             </div>

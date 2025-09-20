@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const FoodPartnerLogin = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -14,11 +17,30 @@ const FoodPartnerLogin = () => {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Food Partner Login:', formData);
-    // Add login logic here
-  };
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  const { email, password } = formData;
+
+  if (!email || !password) {
+    alert("Please fill all the fields");
+    return;
+  }
+
+  try {
+    const response = await axios.post(
+      "http://localhost:3000/api/auth/foodpartner/login",
+      { email, password },
+      { withCredentials: true }
+    );
+    console.log(response.data);
+    // Navigate after successful login
+    navigate("/create_food"); 
+  } catch (error) {
+    console.error("Login error:", error.response?.data || error.message);
+    alert(error.response?.data?.message || "Login failed");
+  }
+};
+
 
   return (
     <div className="min-h-screen bg-gray-900 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">

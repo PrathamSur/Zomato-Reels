@@ -4,6 +4,9 @@ import UserLogin from '../pages/UserLogin'
 import UserRegister from '../pages/UserRegister'
 import FoodPartnerLogin from '../pages/FoodPartnerLogin'
 import FoodPartnerRegister from '../pages/FoodPartnerRegister'
+import Home from '../pages/Home'
+import Create_Food from '../pages/CreateFood'
+import Profile from '../pages/Profile'
 
 
 const AppRoutes = () => {
@@ -37,6 +40,9 @@ const AppRoutes = () => {
             <Route path="/user/login" element={<UserLogin />} />
             <Route path="/food-partner/register" element={<FoodPartnerRegister />} />
             <Route path="/food-partner/login" element={<FoodPartnerLogin />} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/create_Food" element={<Create_Food />} />
+            <Route path="/profile/:id" element={<Profile />} />
             
         </Routes>
     </BrowserRouter>
